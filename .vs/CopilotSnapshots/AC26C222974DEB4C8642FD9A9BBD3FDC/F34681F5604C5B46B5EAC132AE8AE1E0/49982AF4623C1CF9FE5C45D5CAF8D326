@@ -1,0 +1,44 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">Admin_Dash</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/" Match="NavLinkMatch.All">
+            <i class="fa-solid fa-chart-pie me-2"></i> Dashboard
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/users">
+            <i class="fa-solid fa-users me-2"></i> Users
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/addresses">
+            <i class="fa-solid fa-location-dot me-2"></i> Addresses
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/packages">
+            <i class="fa-solid fa-boxes-stacked me-2"></i> Packages
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/shipments">
+            <i class="fa-solid fa-truck-fast me-2"></i> Shipments
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/payments">
+            <i class="fa-solid fa-credit-card me-2"></i> Payments
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/reports">
+            <i class="fa-solid fa-chart-line me-2"></i> Reports
+        </NavLink>
+
+        <NavLink class="nav-item px-3 py-2 text-white d-block" href="/settings">
+            <i class="fa-solid fa-gear me-2"></i> Settings
+        </NavLink>
+    </nav>
+</div>
+

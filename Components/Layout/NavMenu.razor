@@ -1,30 +1,126 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Admin_Dash</a>
+﻿@using Microsoft.JSInterop
+@inject IJSRuntime JSRuntime
+
+<aside id="sidebar" class="bg-slate-800 text-white h-screen transition-all relative" style="width:@_sidebarWidthPx">
+    <div class="flex items-center justify-between px-3 py-3 border-b border-slate-700">
+        <div class="flex items-center gap-2">
+            <a class="text-lg font-semibold">Admin</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button class="p-1 rounded hover:bg-slate-700" @onclick="ToggleCollapse" title="Toggle">
+                <i class="@(_isCollapsed ? "fa-solid fa-chevron-right" : "fa-solid fa-chevron-left")"></i>
+            </button>
+        </div>
     </div>
-</div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+    <nav class="flex flex-col p-2 space-y-1">
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/" Match="NavLinkMatch.All">
+            <i class="fa-solid fa-chart-pie w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Dashboard</span>
+        </NavLink>
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/users">
+            <i class="fa-solid fa-users w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Users</span>
+        </NavLink>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/addresses">
+            <i class="fa-solid fa-location-dot w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Addresses</span>
+        </NavLink>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/packages">
+            <i class="fa-solid fa-boxes-stacked w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Packages</span>
+        </NavLink>
+
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/shipments">
+            <i class="fa-solid fa-truck-fast w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Shipments</span>
+        </NavLink>
+
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/payments">
+            <i class="fa-solid fa-credit-card w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Payments</span>
+        </NavLink>
+
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/reports">
+            <i class="fa-solid fa-chart-line w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Reports</span>
+        </NavLink>
+
+        <NavLink class="px-3 py-2 rounded hover:bg-slate-700 flex items-center gap-3" href="/settings">
+            <i class="fa-solid fa-gear w-4"></i>
+            <span class="truncate" style="@( _isCollapsed ? "display:none;" : "display:inline;" )">Settings</span>
+        </NavLink>
     </nav>
-</div>
 
+    @* Resize handle *@
+    <div id="sidebar-resize-handle" class="absolute top-0 right-0 h-full w-1 cursor-col-resize bg-transparent" @onpointerdown="OnPointerDown"></div>
+</aside>
+
+@code {
+    private int _sidebarWidth = 260; // default px
+    private bool _isCollapsed = false;
+    private DotNetObjectReference<NavMenu> _dotNetRef;
+
+    private string _sidebarWidthPx => _isCollapsed ? "64px" : $"{_sidebarWidth}px";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            try
+            {
+                // register dotnet ref
+                await JSRuntime.InvokeVoidAsync("blazorInterop.registerSidebarDotNet", _dotNetRef);
+
+                var stored = await JSRuntime.InvokeAsync<int?>("blazorInterop.getSidebarWidth");
+                if (stored.HasValue) _sidebarWidth = stored.Value;
+
+                var collapsed = await JSRuntime.InvokeAsync<string>("blazorInterop.getLocalStorage", "sidebarCollapsed");
+                _isCollapsed = collapsed == "1";
+            }
+            catch { }
+            StateHasChanged();
+        }
+    }
+
+    private async Task OnPointerDown(PointerEventArgs e)
+    {
+        // call JS with the pointer start X and dotnet ref
+        await JSRuntime.InvokeVoidAsync("blazorInterop.startSidebarResize", "sidebar", _dotNetRef, e.ClientX);
+    }
+
+    [JSInvokable]
+    public Task SetSidebarWidth(double width)
+    {
+        var w = (int)Math.Clamp(width, 120, 800);
+        _sidebarWidth = w;
+        _isCollapsed = false;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    private async Task ToggleCollapse()
+    {
+        if (_isCollapsed)
+        {
+            _isCollapsed = false;
+            await JSRuntime.InvokeVoidAsync("blazorInterop.setSidebarWidth", _sidebarWidth);
+            await JSRuntime.InvokeVoidAsync("blazorInterop.setLocalStorage", "sidebarCollapsed", "0");
+        }
+        else
+        {
+            _isCollapsed = true;
+            await JSRuntime.InvokeVoidAsync("blazorInterop.setSidebarWidth", 64);
+            await JSRuntime.InvokeVoidAsync("blazorInterop.setLocalStorage", "sidebarCollapsed", "1");
+        }
+    }
+
+    public void Dispose()
+    {
+        _dotNetRef?.Dispose();
+    }
+}

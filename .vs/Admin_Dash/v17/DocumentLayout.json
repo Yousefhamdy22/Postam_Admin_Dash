@@ -1,7 +1,192 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\123\\source\\repos\\Admin_Dash\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\project_status.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:project_status.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\navigation_guide.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:navigation_guide.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\models\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:models\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\models\\viewmodels\\menuitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:models\\viewmodels\\menuitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\shared\\datatable.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\shared\\datatable.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\layout\\topbar.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\layout\\topbar.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\users\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\users\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\shipments\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\shipments\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\shipments\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\shipments\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\reports\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\reports\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\payments\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\payments\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\shared\\alert.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\shared\\alert.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\error.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\layout\\footer.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\layout\\footer.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\shared\\loadingspinner.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\shared\\loadingspinner.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\auth\\logout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\auth\\logout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\users\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\users\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\addresses\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\addresses\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\addresses\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\addresses\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\addresses\\edit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\addresses\\edit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\packages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\packages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\packages\\receive.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\packages\\receive.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\packages\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\packages\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\pages\\settings\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\pages\\settings\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\shared\\confirmdialog.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\shared\\confirmdialog.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\services\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:services\\inotificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\services\\imodalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:services\\imodalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\services\\modalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:services\\modalservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\services\\navigationhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:services\\navigationhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\wwwroot\\js\\blazor-interop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:wwwroot\\js\\blazor-interop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\wwwroot\\images\\logo.png||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:wwwroot\\images\\logo.png||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\wwwroot\\images\\avatar.png||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:wwwroot\\images\\avatar.png||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:components\\routes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|c:\\users\\123\\source\\repos\\admin_dash\\sidebar_fix.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{84A26A21-A323-4972-B7BA-B23EEE4F0A09}|Admin_Dash.csproj|solutionrelative:sidebar_fix.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 1,
@@ -9,7 +194,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 172,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -18,6 +203,604 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\App.razor",
+              "RelativeDocumentMoniker": "App.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\App.razor",
+              "RelativeToolTip": "App.razor",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:27:14.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-26T12:40:12.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAQwB0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:26:58.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Models\\ViewModels\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ViewModels\\DashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Models\\ViewModels\\DashboardViewModel.cs",
+              "RelativeToolTip": "Models\\ViewModels\\DashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:54.258Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MenuItem.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Models\\ViewModels\\MenuItem.cs",
+              "RelativeDocumentMoniker": "Models\\ViewModels\\MenuItem.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Models\\ViewModels\\MenuItem.cs",
+              "RelativeToolTip": "Models\\ViewModels\\MenuItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:58.339Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PROJECT_STATUS.md",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\PROJECT_STATUS.md",
+              "RelativeDocumentMoniker": "PROJECT_STATUS.md",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\PROJECT_STATUS.md",
+              "RelativeToolTip": "PROJECT_STATUS.md",
+              "ViewState": "AgIAAM8AAAAAAAAAAAAAANEAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-26T12:45:25.362Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Reports\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Reports\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Reports\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Reports\\Index.razor",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAADAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:57.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NAVIGATION_GUIDE.md",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\NAVIGATION_GUIDE.md",
+              "RelativeDocumentMoniker": "NAVIGATION_GUIDE.md",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\NAVIGATION_GUIDE.md",
+              "RelativeToolTip": "NAVIGATION_GUIDE.md",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAAANsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-26T12:51:31.747Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Alert.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\Alert.razor",
+              "RelativeDocumentMoniker": "Components\\Shared\\Alert.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\Alert.razor",
+              "RelativeToolTip": "Components\\Shared\\Alert.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:08.757Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Payments\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Payments\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Payments\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Payments\\Index.razor",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:50.28Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Details.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Shipments\\Details.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Shipments\\Details.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Shipments\\Details.razor",
+              "RelativeToolTip": "Components\\Pages\\Shipments\\Details.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:44.25Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Shipments\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Shipments\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Shipments\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Shipments\\Index.razor",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:39.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "SIDEBAR_FIX.md",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\SIDEBAR_FIX.md",
+              "RelativeDocumentMoniker": "SIDEBAR_FIX.md",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\SIDEBAR_FIX.md",
+              "RelativeToolTip": "SIDEBAR_FIX.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-26T12:58:12.092Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DataTable.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\DataTable.razor",
+              "RelativeDocumentMoniker": "Components\\Shared\\DataTable.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\DataTable.razor",
+              "RelativeToolTip": "Components\\Shared\\DataTable.razor",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAQwFsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:36:14.299Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAACcAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:07:48.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TopBar.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\TopBar.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\TopBar.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\TopBar.razor",
+              "RelativeToolTip": "Components\\Layout\\TopBar.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:28:58.99Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Details.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Users\\Details.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Users\\Details.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Users\\Details.razor",
+              "RelativeToolTip": "Components\\Pages\\Users\\Details.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:39.193Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Routes.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Routes.razor",
+              "RelativeDocumentMoniker": "Components\\Routes.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Routes.razor",
+              "RelativeToolTip": "Components\\Routes.razor",
+              "ViewState": "AgIAAA0AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:41:11.603Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Receive.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Packages\\Receive.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Packages\\Receive.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Packages\\Receive.razor",
+              "RelativeToolTip": "Components\\Pages\\Packages\\Receive.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:28.087Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Details.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Packages\\Details.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Packages\\Details.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Packages\\Details.razor",
+              "RelativeToolTip": "Components\\Pages\\Packages\\Details.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:33.015Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Settings\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Settings\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Settings\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Settings\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:36:04.277Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "app.css",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\css\\app.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\app.css",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\css\\app.css",
+              "RelativeToolTip": "wwwroot\\css\\app.css",
+              "ViewState": "AgIAADYBAAAAAAAAAIBJwDgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-26T12:37:15.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-26T12:38:34.295Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Packages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Packages\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Packages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Packages\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:22.502Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAA0AAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-26T12:38:10.431Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "avatar.png",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\images\\avatar.png",
+              "RelativeDocumentMoniker": "wwwroot\\images\\avatar.png",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\images\\avatar.png",
+              "RelativeToolTip": "wwwroot\\images\\avatar.png",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-02-26T12:38:06.08Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "logo.png",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\images\\logo.png",
+              "RelativeDocumentMoniker": "wwwroot\\images\\logo.png",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\images\\logo.png",
+              "RelativeToolTip": "wwwroot\\images\\logo.png",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-02-26T12:38:01.955Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "blazor-interop.js",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\js\\blazor-interop.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\blazor-interop.js",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\js\\blazor-interop.js",
+              "RelativeToolTip": "wwwroot\\js\\blazor-interop.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-26T12:37:33.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-26T12:37:23.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "NavigationHelper.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\NavigationHelper.cs",
+              "RelativeDocumentMoniker": "Services\\NavigationHelper.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\NavigationHelper.cs",
+              "RelativeToolTip": "Services\\NavigationHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:48.527Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "ModalService.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\ModalService.cs",
+              "RelativeDocumentMoniker": "Services\\ModalService.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\ModalService.cs",
+              "RelativeToolTip": "Services\\ModalService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:42.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "IModalService.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\IModalService.cs",
+              "RelativeDocumentMoniker": "Services\\IModalService.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\IModalService.cs",
+              "RelativeToolTip": "Services\\IModalService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:37.482Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "Services\\NotificationService.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\NotificationService.cs",
+              "RelativeToolTip": "Services\\NotificationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:32.482Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "INotificationService.cs",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\INotificationService.cs",
+              "RelativeDocumentMoniker": "Services\\INotificationService.cs",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Services\\INotificationService.cs",
+              "RelativeToolTip": "Services\\INotificationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T12:36:28.027Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ConfirmDialog.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\ConfirmDialog.razor",
+              "RelativeDocumentMoniker": "Components\\Shared\\ConfirmDialog.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\ConfirmDialog.razor",
+              "RelativeToolTip": "Components\\Shared\\ConfirmDialog.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:36:22.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Edit.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Addresses\\Edit.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Addresses\\Edit.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Addresses\\Edit.razor",
+              "RelativeToolTip": "Components\\Pages\\Addresses\\Edit.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:35:14.673Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Index.razor",
+              "ViewState": "AgIAACoBAAAAAAAAAIBJwCwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:24.289Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Logout.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Auth\\Logout.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Auth\\Logout.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Auth\\Logout.razor",
+              "RelativeToolTip": "Components\\Pages\\Auth\\Logout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:31.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Users\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Users\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Users\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Users\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:36.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Error.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Error.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Error.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Error.razor",
+              "RelativeToolTip": "Components\\Pages\\Error.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:32:21.096Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "LoadingSpinner.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\LoadingSpinner.razor",
+              "RelativeDocumentMoniker": "Components\\Shared\\LoadingSpinner.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Shared\\LoadingSpinner.razor",
+              "RelativeToolTip": "Components\\Shared\\LoadingSpinner.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:05.939Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Footer.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\Footer.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\Footer.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\Footer.razor",
+              "RelativeToolTip": "Components\\Layout\\Footer.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:03.546Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "Components\\_Imports.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\_Imports.razor",
+              "RelativeToolTip": "Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:07:51.461Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Create.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Addresses\\Create.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Addresses\\Create.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Addresses\\Create.razor",
+              "RelativeToolTip": "Components\\Pages\\Addresses\\Create.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:49.694Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Addresses\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Addresses\\Index.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Pages\\Addresses\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\Addresses\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:29:41.674Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\123\\source\\repos\\Admin_Dash\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAABMAAAAAAAAAAAAMwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:07:43.916Z",
+              "EditorCaption": ""
             }
           ]
         },

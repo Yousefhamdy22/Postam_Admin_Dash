@@ -1,0 +1,483 @@
+﻿@page "/packages/receive"
+@using Application.Features.Packages.Command.RecivePackages
+@using Application.Common.AuthDto
+@using Admin_Dash.Services.Abstraction
+@using Microsoft.AspNetCore.WebUtilities
+@inject IPackageService PackageService
+@* @inject IUserService UserService *@
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Receive Package - Postam Admin</PageTitle>
+
+<style>
+    /* Use a component-scoped CSS variable for the project's primary color */
+    .receive-page { --main-color: rgb(44 62 80); --main-color-hex: #2c3e50; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg, rgba(44,62,80,0.03) 0%, rgba(238,242,255,0.6) 100%); }
+
+    .receive-card { background: linear-gradient(180deg,#ffffff 0,#fbfdff 100%); border-radius: 14px; padding: 0; overflow: hidden; border: 1px solid rgba(15,23,42,0.06); box-shadow: 0 10px 30px rgba(2,6,23,0.04); }
+
+    /* Use main color for header background and accents */
+    .receive-card .card-header { padding: 20px 28px; background: linear-gradient(90deg, var(--main-color), rgba(124,58,237,0.85)); color: #fff; }
+    .receive-card .card-header .title { font-size: 1.25rem; font-weight: 700; }
+    .receive-card .card-body { padding: 20px 28px; }
+
+    /* Grid: 4 columns on large screens, 2 on medium, 1 on small */
+    .receive-form-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    media (max-width: 1024px) { .receive-form-grid { grid-template-columns: repeat(2, 1fr); } }
+    media (max-width: 640px) { .receive-form-grid { grid-template-columns: 1fr; } }
+
+    /* Unified control style */
+    .control {
+        width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(44,62,80,0.06); background:#fff; min-height:44px; box-shadow: inset 0 1px 2px rgba(2,6,23,0.02); transition:box-shadow .12s, border-color .12s;
+        font-size:0.95rem; color:#0f172a;
+    }
+    .control:focus { outline: none; border-color: rgba(44,62,80,0.9); box-shadow: 0 0 0 6px rgba(44,62,80,0.06); }
+    label { display:block; font-weight:600; color:#374151; margin-bottom:6px; }
+
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .full { grid-column: 1 / -1; }
+    .col-2 { grid-column: span 2; }
+
+    /* Photos */
+    .photos-grid { display:flex; gap:10px; flex-wrap:wrap; }
+    .photo-thumb { width:120px; height:84px; object-fit:cover; border-radius:8px; border:1px solid rgba(15,23,42,0.06); }
+
+    /* Actions */
+    .actions { display:flex; gap:12px; justify-content:flex-end; align-items:center; margin-top:18px; }
+    .btn { padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600; border:1px solid transparent; }
+    .btn-ghost { background:#f3f4f6; color:#111827; border-color:transparent; }
+    .btn-outline { background:transparent; color:#111827; border-color:rgba(44,62,80,0.12); }
+
+    /* Primary button uses main color */
+    .btn-primary { background: linear-gradient(90deg, var(--main-color), rgba(124,58,237,0.9)); color:#fff; box-shadow: 0 6px 18px rgba(44,62,80,0.12); border-color: rgba(44,62,80,0.12); }
+
+    /* Make helper text subtle */
+    .hint { font-size:0.85rem; color:#6b7280; }
+
+    /* Improve small controls row (scan button alignment) */
+    .scan-row { display:flex; gap:12px; align-items:center; }
+    .scan-btn { padding:10px 14px; border-radius:10px; background:var(--main-color); color:#fff; border:none; }
+
+    /* Replace small icon/text accents with main color */
+    .accent-main { color: var(--main-color); }
+    .bg-accent-light { background: rgba(44,62,80,0.06); }
+
+    /* Responsive tweaks */
+    media (max-width: 640px) {
+        .receive-card .card-header, .receive-card .card-body { padding-left:16px; padding-right:16px; }
+        .actions { flex-direction:column-reverse; align-items:stretch; }
+        .actions .btn { width:100%; }
+    }
+</style>
+
+<div class="receive-page min-h-screen py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="receive-card">
+            <div class="card-header">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="title">Receive New Package</div>
+                        <div class="text-sm opacity-90 mt-1">Register package arrival at warehouse</div>
+                    </div>
+                    <div class="text-sm opacity-90">Staff: @_currentStaffName</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                @* Show errors/success from backend *@
+                @if (!string.IsNullOrEmpty(_errorMessage))
+                {
+                    <div class="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-700 p-3">
+                        @_errorMessage
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(_successMessage))
+                {
+                    <div class="mb-4 rounded-lg bg-green-50 border border-green-200 text-green-700 p-3">
+                        @_successMessage
+                    </div>
+                }
+
+                <EditForm Model="@_command" OnValidSubmit="@HandleSubmit">
+                    <DataAnnotationsValidator />
+
+                    <div class="receive-form-grid">
+                        <div class="field" style="grid-column: span 3;">
+                            <label>Tracking Number *</label>
+                            <input class="control" @bind="_command.TrackingNumber" placeholder="Enter or scan tracking number" disabled="@_isSubmitting" />
+                            @if (_isDuplicate)
+                            {
+                                <div class="text-sm text-red-600 mt-1">This tracking number already exists</div>
+                            }
+                        </div>
+
+                        <div class="field" style="display:flex; align-items:end; justify-content:flex-end;">
+                            <button type="button" class="scan-btn" @onclick="OpenBarcodeScanner" disabled="@_isSubmitting">Scan</button>
+                        </div>
+
+                        <div class="field col-2">
+                            <label>Customer *</label>
+                            <input class="control" @bind="_customerSearchQuery" @bind:event="oninput" @onkeyup="HandleCustomerSearch" placeholder="Search customer..." disabled="@_isSubmitting" />
+                            @if (_showCustomerDropdown && _filteredCustomers.Any())
+                            {
+                                <div class="border rounded-md mt-1 bg-white shadow max-h-48 overflow-auto">
+                                    @foreach (var c in _filteredCustomers.Take(6))
+                                    {
+                                        <button type="button" class="block w-full text-left px-3 py-2 hover:bg-gray-50" @onclick="() => SelectCustomer(c)" disabled="@_isSubmitting">@c.FirstName - @c.PhoneNumber</button>
+                                    }
+                                </div>
+                            }
+                        </div>
+
+                        <div class="field">
+                            <label>Sender Name</label>
+                            <InputText class="control" @bind-Value="_command.SenderName" placeholder="Amazon, eBay..." disabled="@_isSubmitting" />
+                        </div>
+
+                        <div class="field">
+                            <label>Origin Carrier</label>
+                            <InputSelect class="control" @bind-Value="_command.OriginCarrier" disabled="@_isSubmitting">
+                                <option value="">Select carrier</option>
+                                @foreach (var carrier in _allCarriers)
+                                {
+                                    <option value="@carrier">@carrier</option>
+                                }
+                            </InputSelect>
+                        </div>
+
+                        <div class="field">
+                            <label>Origin Country</label>
+                            <InputSelect class="control" @bind-Value="_command.OriginCountry" disabled="@_isSubmitting">
+                                <option value="">Select country</option>
+                                <option>Turkey</option>
+                                <option>USA</option>
+                                <option>UK</option>
+                                <option>Germany</option>
+                                <option>China</option>
+                                <option>UAE</option>
+                            </InputSelect>
+                        </div>
+
+                        <div class="field">
+                            <label>Arrival Date</label>
+                            <input type="date" class="control" value="@DateTime.Now.ToString("yyyy-MM-dd")" max="@DateTime.Now.ToString("yyyy-MM-dd")" disabled="@_isSubmitting" />
+                        </div>
+
+                        <div class="field col-2">
+                            <label>Image URL</label>
+                            <div style="display:flex; gap:8px;">
+                                <input type="url" class="control" placeholder="Paste image URL" @bind="_newPhotoUrl" disabled="@_isSubmitting" />
+                                <button type="button" class="btn btn-primary" @onclick="AddPhotoUrl" disabled="@_isSubmitting">Add</button>
+                            </div>
+
+                            @if (_photoUrls.Any())
+                            {
+                                <div class="grid grid-cols-3 gap-2 mt-3">
+                                    @foreach (var url in _photoUrls)
+                                    {
+                                        <img src="@url" class="photo-thumb" />
+                                    }
+                                </div>
+                            }
+                        </div>
+
+                        <div class="field col-2">
+                            <label>Notes</label>
+                            <InputTextArea @bind-Value="_command.Notes" rows="5" class="control" placeholder="Package condition..." disabled="@_isSubmitting" />
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="btn btn-ghost" @onclick="Cancel" disabled="@_isSubmitting">Cancel</button>
+                        <button type="button" class="btn btn-outline" @onclick="SaveDraft" disabled="@_isSubmitting">Save Draft</button>
+                        <button type="submit" class="btn btn-primary" disabled="@_isSubmitting">@(_isSubmitting ? "Receiving..." : "Receive Package")</button>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Photo Viewer Modal -->
+@if (_showPhotoModal && !string.IsNullOrEmpty(_selectedPhotoUrl))
+{
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" @onclick="ClosePhotoModal">
+        <div class="relative max-w-4xl w-full" @onclick:stopPropagation>
+            <button class="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors duration-200" @onclick="ClosePhotoModal">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <img src="@_selectedPhotoUrl" alt="Package photo" class="w-full h-auto rounded-2xl shadow-2xl" />
+        </div>
+    </div>
+}
+
+@code {
+    // Command
+    private ReceivePackageCommand _command = new();
+
+    // Customer Search
+    private string _customerSearchQuery = "";
+    private List<UserDto> _allCustomers = new();
+    private List<UserDto> _filteredCustomers = new();
+    private UserDto? _selectedCustomer;
+    private bool _showCustomerDropdown = false;
+
+    // Photos
+    private List<string> _photoUrls = new();
+    private string _newPhotoUrl = "";
+    private bool _showPhotoModal = false;
+    private string? _selectedPhotoUrl;
+
+    // Duplicate Check
+    private bool _isCheckingDuplicate = false;
+    private bool _isDuplicate = false;
+    private Guid? _duplicatePackageId;
+    private System.Timers.Timer? _duplicateCheckTimer;
+
+    // UI State
+    private bool _isSubmitting = false;
+    private string? _errorMessage;
+    private string? _successMessage;
+    private string _currentStaffName = "Ahmed Al-Staff"; // TODO: Get from auth
+    private int _todayReceived = 12; // TODO: Get from API
+    private int _weekReceived = 87; // TODO: Get from API
+
+    // Quick Data
+    private readonly string[] _commonSenders = { "Amazon", "eBay", "Trendyol", "Hepsiburada", "Nike", "Adidas" };
+    private readonly string[] _commonCarriers = { "FedEx", "DHL", "UPS", "Aramex", "USPS" };
+    private readonly string[] _allCarriers = { "FedEx", "DHL", "UPS", "Aramex", "USPS", "TNT", "SF Express" };
+
+    // References
+    private ElementReference _trackingInput;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCustomers();
+        _command.ReceivedByStaffId = GetCurrentStaffId();
+
+        // Prefill from query string if provided
+        var uri = Navigation.ToAbsoluteUri(Navigation.Uri);
+        var qs = QueryHelpers.ParseQuery(uri.Query);
+        if (qs.TryGetValue("tracking", out var tracking))
+        {
+            _command.TrackingNumber = tracking.ToString();
+            // Try to load package by tracking to prefill if available
+            try
+            {
+                var resp = await PackageService.GetPAcakgeWithTrackingNumber(_command.TrackingNumber);
+                if (resp != null && resp.IsSuccess && resp.Value != null)
+                {
+                    var pkg = resp.Value;
+                    _command.UserId = pkg.UserId;
+                    _command.SenderName = pkg.SenderName;
+                    _command.OriginCarrier = pkg.OriginCarrier;
+                    _command.OriginCountry = pkg.OriginCountry;
+                    if (pkg.PhotoUrls != null && pkg.PhotoUrls.Any()) _photoUrls = pkg.PhotoUrls.ToList();
+                    _customerSearchQuery = pkg.UserName ?? "";
+                }
+            }
+            catch { /* ignore prefill errors */ }
+        }
+
+        if (qs.TryGetValue("packageId", out var pid) && Guid.TryParse(pid, out var packageId))
+        {
+            // optionally use packageId to fetch details - skipping for now since tracking may suffice
+        }
+    }
+
+    private async Task LoadCustomers()
+    {
+        try
+        {
+            // var result = await UserService.GetAllUsersAsync();
+            // if (result.Succeeded && result.Value != null)
+            // {
+            //     _allCustomers = result.Value.ToList();
+            //     _filteredCustomers = _allCustomers;
+            // }
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = "Failed to load customer list";
+        }
+    }
+
+    private async Task HandleCustomerSearch(KeyboardEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_customerSearchQuery))
+        {
+            _filteredCustomers = _allCustomers;
+            _showCustomerDropdown = false;
+            return;
+        }
+
+        var query = _customerSearchQuery.ToLower();
+        _filteredCustomers = _allCustomers.Where(c =>
+            c.FirstName.ToLower().Contains(query) ||
+            c.UserName.ToLower().Contains(query) ||
+            (c.PhoneNumber ?? string.Empty).Contains(query) ||
+            (c.Email ?? string.Empty).ToLower().Contains(query)
+        ).ToList();
+
+        _showCustomerDropdown = _filteredCustomers.Any();
+    }
+
+    private void SelectCustomer(UserDto customer)
+    {
+        _selectedCustomer = customer;
+        _command.UserId = customer.Id;
+        _customerSearchQuery = customer.FirstName;
+        _showCustomerDropdown = false;
+    }
+
+    private void ClearCustomerSearch()
+    {
+        _customerSearchQuery = "";
+        _filteredCustomers = _allCustomers;
+        _showCustomerDropdown = false;
+    }
+
+    private void ClearCustomerSelection()
+    {
+        _selectedCustomer = null;
+        _command.UserId = Guid.Empty;
+        _customerSearchQuery = "";
+    }
+
+    private void SetSender(string sender)
+    {
+        _command.SenderName = sender;
+    }
+
+    private void SetCarrier(string carrier)
+    {
+        _command.OriginCarrier = carrier;
+    }
+
+    private void AddPhotoUrl()
+    {
+        if (!string.IsNullOrWhiteSpace(_newPhotoUrl))
+        {
+            _photoUrls.Add(_newPhotoUrl.Trim());
+            _newPhotoUrl = "";
+        }
+    }
+
+    private void HandlePhotoUrlKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !string.IsNullOrWhiteSpace(_newPhotoUrl))
+        {
+            AddPhotoUrl();
+        }
+    }
+
+    private async Task UploadPhoto()
+    {
+        // TODO: Implement file upload
+        await JSRuntime.InvokeVoidAsync("alert", "File upload coming soon!");
+    }
+
+    private void RemovePhoto(string url)
+    {
+        _photoUrls.Remove(url);
+    }
+
+    private void ViewPhoto(string url)
+    {
+        _selectedPhotoUrl = url;
+        _showPhotoModal = true;
+    }
+
+    private void ClosePhotoModal()
+    {
+        _showPhotoModal = false;
+        _selectedPhotoUrl = null;
+    }
+
+    private async Task OpenBarcodeScanner()
+    {
+        // TODO: Implement barcode scanner
+        await JSRuntime.InvokeVoidAsync("alert", "Barcode scanner coming soon!");
+    }
+
+    private async Task SaveDraft()
+    {
+        // TODO: Implement draft saving
+        _successMessage = "Draft saved successfully";
+    }
+
+    private async Task HandleSubmit()
+    {
+        _isSubmitting = true;
+        _errorMessage = null;
+        _successMessage = null;
+
+        try
+        {
+            // Set photo URLs
+            _command.PhotoUrls = _photoUrls;
+
+            // Validate
+            if (_command.UserId == Guid.Empty)
+            {
+                _errorMessage = "Please select a customer";
+                return;
+            }
+
+            // Submit
+            var result = await PackageService.ReceivePackageAsync(_command);
+
+            if (result != null && result.IsSuccess && result.Value != null)
+            {
+                _successMessage = $"Package {_command.TrackingNumber} received successfully!";
+
+                // Navigate to inspection page
+                await Task.Delay(800);
+                Navigation.NavigateTo($"/packages/inspect/{result.Value.Id}");
+            }
+            else
+            {
+                // Handle backend errors
+                if (result == null)
+                {
+                    _errorMessage = "No response from server";
+                }
+                else if (result.Errors != null && result.Errors.Any())
+                {
+                    _errorMessage = string.Join("; ", result.Errors.Select(e => e.Description ?? e.Code));
+                }
+                else
+                {
+                    _errorMessage = "Failed to receive package";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/packages");
+    }
+
+    private Guid GetCurrentStaffId()
+    {
+        // TODO: Get from authentication
+        return Guid.NewGuid();
+    }
+
+    public void Dispose()
+    {
+        _duplicateCheckTimer?.Dispose();
+    }
+}

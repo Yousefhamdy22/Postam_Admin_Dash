@@ -1,0 +1,10 @@
+{
+  "name": "admin_dash",
+  "version": "1.0.0",
+  "scripts": {
+    "build-css": "tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.3"
+  }
+}

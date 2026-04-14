@@ -1,0 +1,10 @@
+wwwroot\app.css
+wwwroot\bootstrap\bootstrap.min.css
+wwwroot\bootstrap\bootstrap.min.css.map
+wwwroot\css\app.css
+wwwroot\css\bootstrap.min.css
+wwwroot\favicon.png
+wwwroot\images\avatar.png
+wwwroot\images\logo.png
+wwwroot\js\blazor-interop.js
+wwwroot\js\site.js

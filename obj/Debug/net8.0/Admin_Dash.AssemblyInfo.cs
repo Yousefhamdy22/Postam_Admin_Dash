@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Admin_Dash")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18e3d2b4d1a9b238beac2e06ab689c7bbc267baa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb597e8a5de4b23ff983edbdde9b7d3265fdb606")]
 [assembly: System.Reflection.AssemblyProductAttribute("Admin_Dash")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Admin_Dash")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

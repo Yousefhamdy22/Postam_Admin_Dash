@@ -1,0 +1,231 @@
+﻿@using System.Reflection
+@using Admin_Dash.Models.ViewModels
+@using Domian.Entities.Packages
+<!-- Shared/PackageTable.razor -->
+
+<div class="package-table-container">
+    @if (IsLoading)
+    {
+        <div class="flex items-center justify-center py-12">
+            <div class="animate-spin rounded-full h-10 w-10 border-4 border-gray-200 border-t-[#2c3e50]"></div>
+            <span class="ml-3 text-gray-500">Loading packages...</span>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-100 bg-white rounded-xl shadow-sm">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="w-12 px-4 py-3 text-left text-xs font-semibold text-gray-500">
+                            <input type="checkbox" @onclick="ToggleSelectAll" checked="@IsAllSelected" class="accent-[#2c3e50]" />
+                        </th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Track</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Customer</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Sender</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Status</th>
+                        <th class="w-24 px-4 py-3 text-right text-xs font-semibold text-gray-500">Weight</th>
+                        <th class="w-24 px-4 py-3 text-center text-xs font-semibold text-gray-500">Storage</th>
+                        <th class="w-36 px-4 py-3 text-center text-xs font-semibold text-gray-500">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var package in Packages)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-4 py-3">
+                                <input type="checkbox" checked="@package.IsSelected" @onchange="(e) => OnCheckboxChanged(package, e.Value)" class="accent-[#2c3e50]" />
+                            </td>
+                            <td class="px-4 py-3 align-top">
+                                <div class="font-mono text-sm text-[#2c3e50]">@package.TrackingNumber</div>
+                                <div class="text-xs text-gray-400">@package.ArrivalDate?.ToString("yyyy-MM-dd")</div>
+                            </td>
+                            <td class="px-4 py-3 align-top">
+                                <div class="text-sm font-semibold text-gray-800">@package.CustomerName</div>
+                                @if (!string.IsNullOrEmpty(package.CustomerCode))
+                                {
+                                    <div class="text-xs text-gray-400">#@package.CustomerCode</div>
+                                }
+                            </td>
+                            <td class="px-4 py-3 align-top text-sm text-gray-700">@package.SenderName</td>
+                            <td class="px-4 py-3 align-top">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold @GetStatusBadgeClass(package.Status)">
+                                    <span class="w-2 h-2 rounded-full @GetStatusDotClass(package.Status)"></span>
+                                    <span>@GetStatusText(package.Status)</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 align-top text-right text-sm text-gray-700">
+                                @if (package.ActualWeightKg.HasValue && package.ActualWeightKg > 0)
+                                {
+                                    @($"{package.ActualWeightKg:F1} kg")
+                                }
+                                else { <span class="text-gray-300">-</span> }
+                            </td>
+                            <td class="px-4 py-3 align-top text-center text-sm">
+                                @if (package.ArrivalDate.HasValue)
+                                {
+                                    <span class="px-2 py-1 rounded text-xs font-medium @GetStorageDaysClass(package.ArrivalDate.Value)">@GetStorageDays(package.ArrivalDate.Value) days</span>
+                                }
+                                else { <span class="text-gray-300">-</span> }
+                            </td>
+                            <td class="px-4 py-3 align-top text-center">
+                                <div class="flex items-center justify-center gap-2">
+                                    <button class="p-2 text-gray-500 hover:text-[#2c3e50] hover:bg-gray-100 rounded-md" @onclick="() => OnView.InvokeAsync(package)" title="View">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="p-2 text-gray-500 hover:text-amber-500 hover:bg-gray-100 rounded-md" @onclick="() => OnInspect.InvokeAsync(package)" title="Inspect">
+                                        <i class="fa-solid fa-search-plus"></i>
+                                    </button>
+                                 
+                                    <button class="p-2 text-gray-500 hover:text-indigo-600 hover:bg-gray-100 rounded-md" @onclick="() => OnReceive.InvokeAsync(package)" title="Receive">
+                                        <i class="fa-solid fa-box-open"></i>
+                                    </button>
+
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-md" @onclick="() => OnDelete.InvokeAsync(package)" title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Packages.Any())
+        {
+            <div class="text-center py-12">
+                <div class="text-6xl">📦</div>
+                <div class="mt-3 text-lg font-semibold text-[#2c3e50]">No packages found</div>
+                <div class="mt-2 text-sm text-gray-500">Start by receiving your first package</div>
+                <div class="mt-4">
+                    <button class="px-4 py-2 bg-[#2c3e50] text-white rounded-lg" @onclick="OnCreateNew">Receive New Package</button>
+                </div>
+            </div>
+        }
+
+        @if (TotalPages > 1)
+        {
+            <div class="mt-4 flex items-center justify-between">
+                <div>
+                    <button class="px-3 py-1 rounded-lg border text-sm text-gray-600 hover:bg-gray-50" disabled="@(CurrentPage == 1)" @onclick="() => OnPageChanged.InvokeAsync(CurrentPage - 1)">← Prev</button>
+                </div>
+                <div class="text-sm text-gray-500">Page @CurrentPage of @TotalPages</div>
+                <div>
+                    <button class="px-3 py-1 rounded-lg border text-sm text-gray-600 hover:bg-gray-50" disabled="@(CurrentPage == TotalPages)" @onclick="() => OnPageChanged.InvokeAsync(CurrentPage + 1)">Next →</button>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter]
+    public List<PackageTableViewModel> Packages { get; set; } = new();
+    
+    [Parameter]
+    public int CurrentPage { get; set; } = 1;
+    
+    [Parameter]
+    public int TotalPages { get; set; } = 1;
+    
+    [Parameter]
+    public bool IsLoading { get; set; }
+    
+    [Parameter]
+    public EventCallback<int> OnPageChanged { get; set; }
+    
+    [Parameter]
+    public EventCallback<PackageTableViewModel> OnView { get; set; }
+    
+    [Parameter]
+    public EventCallback<PackageTableViewModel> OnInspect { get; set; }
+    
+    [Parameter]
+    public EventCallback<PackageTableViewModel> OnEdit { get; set; }
+    
+    [Parameter]
+    public EventCallback<PackageTableViewModel> OnDelete { get; set; }
+    
+    [Parameter]
+    public EventCallback OnCreateNew { get; set; }
+    
+    [Parameter]
+    public EventCallback<List<PackageTableViewModel>> OnSelectionChanged { get; set; }
+
+    // New: Receive action callback
+    [Parameter]
+    public EventCallback<PackageTableViewModel> OnReceive { get; set; }
+    
+    private bool IsAllSelected => Packages.Any() && Packages.All(p => p.IsSelected);
+    
+    private void ToggleSelectAll()
+    {
+        var selectAll = !IsAllSelected;
+        foreach (var package in Packages)
+        {
+            package.IsSelected = selectAll;
+        }
+        OnSelectionChanged.InvokeAsync(GetSelectedPackages());
+    }
+    
+    private List<PackageTableViewModel> GetSelectedPackages()
+    {
+        return Packages.Where(p => p.IsSelected).ToList();
+    }
+
+    private void OnCheckboxChanged(PackageTableViewModel package, object? value)
+    {
+        package.IsSelected = value is bool b && b;
+        OnSelectionChanged.InvokeAsync(GetSelectedPackages());
+    }
+    
+    private string GetStatusText(PackageStatus status) => status switch
+    {
+        PackageStatus.PendingArrival => "Pending",
+        PackageStatus.ArrivedWarehouse => "Arrived",
+        PackageStatus.Inspected => "Inspected",
+        PackageStatus.ReadyToShip => "Ready",
+        PackageStatus.InTransit => "In Transit",
+        PackageStatus.Delivered => "Delivered",
+        _ => status.ToString()
+    };
+    
+    private string GetStatusBadgeClass(PackageStatus status) => status switch
+    {
+        PackageStatus.PendingArrival => "bg-yellow-50 text-yellow-700",
+        PackageStatus.ArrivedWarehouse => "bg-orange-50 text-orange-600",
+        PackageStatus.Inspected => "bg-emerald-50 text-emerald-700",
+        PackageStatus.ReadyToShip => "bg-sky-50 text-sky-700",
+        PackageStatus.InTransit => "bg-blue-50 text-blue-700",
+        PackageStatus.Delivered => "bg-green-50 text-green-700",
+        _ => "bg-gray-50 text-gray-700"
+    };
+    
+    private string GetStatusDotClass(PackageStatus status) => status switch
+    {
+        PackageStatus.PendingArrival => "bg-yellow-400",
+        PackageStatus.ArrivedWarehouse => "bg-orange-400",
+        PackageStatus.Inspected => "bg-emerald-500",
+        PackageStatus.ReadyToShip => "bg-sky-500",
+        PackageStatus.InTransit => "bg-blue-500",
+        PackageStatus.Delivered => "bg-green-500",
+        _ => "bg-gray-400"
+    };
+    
+    private int GetStorageDays(DateTime arrivedDate)
+    {
+        return (DateTime.Now - arrivedDate).Days;
+    }
+    
+    private string GetStorageDaysClass(DateTime arrivedDate)
+    {
+        var days = GetStorageDays(arrivedDate);
+        return days switch
+        {
+            >= 30 => "bg-red-50 text-red-600",
+            >= 14 => "bg-amber-50 text-amber-600",
+            _ => "bg-green-50 text-emerald-700"
+        };
+    }
+}

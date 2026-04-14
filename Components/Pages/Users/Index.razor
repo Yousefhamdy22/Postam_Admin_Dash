@@ -1,0 +1,149 @@
+@page "/users"
+@using Admin_Dash.Models
+@using Admin_Dash.Services
+@using Admin_Dash.Services.Abstraction
+@using Application.Features.Authanttication.Common
+@inject IPostamApiService ApiService
+@inject INotificationService NotificationService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<h3>Users</h3>
+
+@if (isLoading)
+{
+    <div class="text-center my-5">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Loading users...</p>
+    </div>
+}
+else if (errorMessage != null)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle"></i> @errorMessage
+    </div>
+    <button class="btn btn-primary" @onclick="LoadUsers">Retry</button>
+}
+else if (users == null || !users.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No users found.
+    </div>
+}
+else
+{
+    <div class="mb-3">
+        <p class="text-muted">Total users: <strong>@users.Count</strong></p>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Customer Code</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>User Type</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var (user, index) in users.Select((u, i) => (u, i + 1)))
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td><code>@user.CustomerCode</code></td>
+                        <td>@(string.IsNullOrEmpty(user.FullName) ? "-" : user.FullName)</td>
+                        <td>@user.Email</td>
+                        <td>@user.PhoneNumber</td>
+                        <td>
+                            <span class="badge bg-@GetUserTypeBadgeColor(user.UserType)">
+                                @user.UserType
+                            </span>
+                        </td>
+                        <td>
+                            @if (user.EmailConfirmed)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="bi bi-check-circle"></i> Confirmed
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    <i class="bi bi-exclamation-circle"></i> Unconfirmed
+                                </span>
+                            }
+                        </td>
+                        <td>@user.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <a class="btn btn-sm btn-primary" href="/users/details/@user.Id">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private List<UserDto>? users;
+    private bool isLoading = true;
+    private string? errorMessage = null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadUsers();
+    }
+
+    private async Task LoadUsers()
+    {
+        isLoading = true;
+        errorMessage = null;
+        
+        try
+        {
+            var result = await ApiService.GetAllClientsAsync();
+            
+            if (result.IsSuccess && result.Value != null)
+            {
+                users = result.Value;
+            }
+            else
+            {
+                users = new List<UserDto>();
+                errorMessage = result.Errors.FirstOrDefault()?.Description ?? "Failed to load users from API";
+                NotificationService.ShowError(errorMessage);
+            }
+        }
+        catch (Exception ex)
+        {
+            users = new List<UserDto>();
+            errorMessage = $"Error loading users: {ex.Message}";
+            NotificationService.ShowError(errorMessage);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private string GetUserTypeBadgeColor(UserType userType)
+    {
+        return userType switch
+        {
+            UserType.Admin => "danger",
+            UserType.Staff => "primary",
+            UserType.Client => "info",
+            _ => "secondary"
+        };
+    }
+}

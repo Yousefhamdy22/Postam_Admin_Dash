@@ -1,0 +1,60 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">Admin_Dash</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                <i class="fa-solid fa-chart-pie me-2"></i> Dashboard
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/users">
+                <i class="fa-solid fa-users me-2"></i> Users
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/addresses">
+                <i class="fa-solid fa-location-dot me-2"></i> Addresses
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/packages">
+                <i class="fa-solid fa-boxes-stacked me-2"></i> Packages
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/shipments">
+                <i class="fa-solid fa-truck-fast me-2"></i> Shipments
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/payments">
+                <i class="fa-solid fa-credit-card me-2"></i> Payments
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/reports">
+                <i class="fa-solid fa-chart-line me-2"></i> Reports
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/settings">
+                <i class="fa-solid fa-gear me-2"></i> Settings
+            </NavLink>
+        </div>
+    </nav>
+</div>
+

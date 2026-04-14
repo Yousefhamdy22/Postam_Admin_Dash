@@ -1,0 +1,53 @@
+﻿using Admin_Dash.Components;
+using Admin_Dash.Services;
+
+namespace Admin_Dash
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+            builder.Services.AddRazorComponents()
+                .AddInteractiveServerComponents();
+
+            // Register local services
+            builder.Services.AddSingleton<INotificationService, NotificationService>();
+            builder.Services.AddScoped<IModalService, ModalService>();
+            builder.Services.AddScoped<NavigationHelper>(); // Changed from Singleton to Scoped
+
+            // TODO: Register MediatR and reference Application layer
+            // Example (after adding Postam.Application project and MediatR package):
+            // builder.Services.AddMediatR(cfg => 
+            //     cfg.RegisterServicesFromAssembly(typeof(Postam.Application.AssemblyMarker).Assembly));
+
+            // TODO: Configure Authentication (cookie-based) - placeholder
+            // builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+            //     .AddCookie();
+
+            var app = builder.Build();
+
+            // Configure the HTTP request pipeline.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Error");
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+            app.UseAntiforgery();
+
+            // TODO: Use Authentication/Authorization when implemented
+            // app.UseAuthentication();
+            // app.UseAuthorization();
+
+            app.MapRazorComponents<App>()
+                .AddInteractiveServerRenderMode();
+
+            app.Run();
+        }
+    }
+}

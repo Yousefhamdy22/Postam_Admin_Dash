@@ -59,7 +59,7 @@
         padding-bottom: 1rem;
     }
 
-    .nav-item ::deep .nav-link {
+    .nav-item a {
         color: #d7d7d7;
         background: none;
         border: none;
@@ -69,20 +69,25 @@
         align-items: center;
         line-height: 3rem;
         width: 100%;
+        text-decoration: none;
+        padding: 0 1rem;
+        cursor: pointer;
+        pointer-events: auto;
     }
 
-.nav-item ::deep a.active {
-    background-color: rgba(255,255,255,0.37);
-    color: white;
-}
+    .nav-item a.active {
+        background-color: rgba(255,255,255,0.37);
+        color: white;
+    }
 
-.nav-item ::deep .nav-link:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: white;
-}
+    .nav-item a:hover {
+        background-color: rgba(255,255,255,0.1);
+        color: white;
+    }
 
 .nav-scrollable {
     display: none;
+    pointer-events: auto;
 }
 
 .navbar-toggler:checked ~ .nav-scrollable {

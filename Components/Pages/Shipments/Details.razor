@@ -1,0 +1,28 @@
+@page "/shipments/details/{id:int}"
+
+<h3>Shipment Details</h3>
+
+<!-- TODO: Load shipment details via MediatR query using id -->
+<div class="card">
+    <div class="card-body">
+        <h5>Shipment #@id</h5>
+        <dl class="row">
+            <dt class="col-sm-3">Shipment Number</dt>
+            <dd class="col-sm-9">SHP123456</dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9"><span class="badge bg-info">In Transit</span></dd>
+
+            <dt class="col-sm-3">Destination</dt>
+            <dd class="col-sm-9">Cairo, Egypt</dd>
+
+            <dt class="col-sm-3">Estimated Arrival</dt>
+            <dd class="col-sm-9">@DateTime.Now.AddDays(3).ToShortDateString()</dd>
+        </dl>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+}

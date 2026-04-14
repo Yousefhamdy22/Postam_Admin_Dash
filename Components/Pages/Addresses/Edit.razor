@@ -1,0 +1,44 @@
+@page "/addresses/edit/{id:int}"
+
+<h3>Edit Address</h3>
+
+<EditForm Model="address" OnValidSubmit="HandleEdit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label">Street</label>
+        <InputText class="form-control" @bind-Value="address.Street" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">City</label>
+        <InputText class="form-control" @bind-Value="address.City" />
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    private AddressModel address = new();
+
+    protected override void OnInitialized()
+    {
+        // TODO: Load address via MediatR query using id
+    }
+
+    private void HandleEdit()
+    {
+        // TODO: Send update command via MediatR
+    }
+
+    public class AddressModel
+    {
+        [Required]
+        public string Street { get; set; }
+        [Required]
+        public string City { get; set; }
+    }
+}

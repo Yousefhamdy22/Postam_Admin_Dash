@@ -1,0 +1,300 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+@inject INotificationService NotificationService
+
+<PageTitle>Dashboard - Postam Admin</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Dashboard</h1>
+    <div>
+        <span class="text-muted">Welcome back, Admin</span>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/packages"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-primary"><i class="fa-solid fa-boxes-stacked fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Total Packages</h6>
+                        <h3 class="mb-0">123</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 12% this week</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Packages</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/shipments"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-success"><i class="fa-solid fa-truck-fast fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Active Shipments</h6>
+                        <h3 class="mb-0">45</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 8% this week</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Shipments</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/payments"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-warning"><i class="fa-solid fa-dollar-sign fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Revenue (Month)</h6>
+                        <h3 class="mb-0">$12,345</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 15% this month</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Payments</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/users"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-info"><i class="fa-solid fa-users fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Total Users</h6>
+                        <h3 class="mb-0">1,234</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 5% this month</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Users</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fa-solid fa-bolt me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-primary w-100" @onclick="@(() => Navigation.NavigateTo("/packages/receive"))">
+                            <i class="fa-solid fa-box me-2"></i>Receive Package
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-success w-100" @onclick="@(() => Navigation.NavigateTo("/addresses/create"))">
+                            <i class="fa-solid fa-location-dot me-2"></i>Add Address
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-info w-100" @onclick="@(() => Navigation.NavigateTo("/reports"))">
+                            <i class="fa-solid fa-chart-line me-2"></i>Generate Report
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-warning w-100" @onclick="@(() => Navigation.NavigateTo("/settings"))">
+                            <i class="fa-solid fa-gear me-2"></i>Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Area -->
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fa-solid fa-chart-column me-2"></i>Statistics Overview</h5>
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="btn btn-outline-primary active">Week</button>
+                    <button class="btn btn-outline-primary">Month</button>
+                    <button class="btn btn-outline-primary">Year</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- TODO: Replace with actual chart component (Chart.js, etc.) -->
+                <div style="height:300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; border-radius: 8px; color: white;">
+                    <div class="text-center">
+                        <i class="fa-solid fa-chart-line fa-4x mb-3 opacity-75"></i>
+                        <h4>Chart Placeholder</h4>
+                        <p class="opacity-75">Integrate Chart.js or similar library</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recent Activity</h5>
+            </div>
+            <div class="card-body p-0">
+                <!-- TODO: Bind to actual activity feed -->
+                <div class="list-group list-group-flush">
+                    <a href="/packages/details/1" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-primary">
+                                <i class="fa-solid fa-box fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Package Received</strong>
+                                    <small class="text-muted">2m ago</small>
+                                </div>
+                                <small class="text-muted">PKG-123456 has been received</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/shipments/details/1" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-success">
+                                <i class="fa-solid fa-truck fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Shipment Departed</strong>
+                                    <small class="text-muted">15m ago</small>
+                                </div>
+                                <small class="text-muted">SHP-45 en route to Cairo</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/users/details/1" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-info">
+                                <i class="fa-solid fa-user fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>New User Registered</strong>
+                                    <small class="text-muted">1h ago</small>
+                                </div>
+                                <small class="text-muted">John Doe joined the platform</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/payments" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-warning">
+                                <i class="fa-solid fa-dollar-sign fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Payment Received</strong>
+                                    <small class="text-muted">2h ago</small>
+                                </div>
+                                <small class="text-muted">$250.00 from Order #789</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/addresses" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-secondary">
+                                <i class="fa-solid fa-location-dot fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Address Updated</strong>
+                                    <small class="text-muted">3h ago</small>
+                                </div>
+                                <small class="text-muted">Shipping address verified</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-center">
+                <a href="#" class="text-primary text-decoration-none">View All Activity <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Module Cards -->
+<div class="row">
+    <div class="col-12 mb-3">
+        <h4><i class="fa-solid fa-grip me-2"></i>All Modules</h4>
+    </div>
+    
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/users"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-primary mb-3">
+                    <i class="fa-solid fa-users fa-3x"></i>
+                </div>
+                <h5>User Management</h5>
+                <p class="text-muted small">Manage users and permissions</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/addresses"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-success mb-3">
+                    <i class="fa-solid fa-location-dot fa-3x"></i>
+                </div>
+                <h5>Addresses</h5>
+                <p class="text-muted small">Manage shipping addresses</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/packages"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-info mb-3">
+                    <i class="fa-solid fa-boxes-stacked fa-3x"></i>
+                </div>
+                <h5>Package Management</h5>
+                <p class="text-muted small">Track and manage packages</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/shipments"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-warning mb-3">
+                    <i class="fa-solid fa-truck-fast fa-3x"></i>
+                </div>
+                <h5>Shipments</h5>
+                <p class="text-muted small">Track shipment status</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // TODO: Load actual dashboard data via MediatR query
+    // Example:
+    // private DashboardViewModel dashboardData;
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     var query = new GetDashboardStatsQuery();
+    //     dashboardData = await Mediator.Send(query);
+    // }
+}

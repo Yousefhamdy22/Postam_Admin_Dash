@@ -1,0 +1,683 @@
+﻿@* 
+
+@page "/"
+@using Admin_Dash.Services.Abstraction
+@inject NavigationManager Navigation
+@inject INotificationService NotificationService
+
+<PageTitle>Dashboard - Postam Admin</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Dashboard</h1>
+    <div>
+        <span class="text-muted">Welcome back, Admin</span>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/packages"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-primary"><i class="fa-solid fa-boxes-stacked fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Total Packages</h6>
+                        <h3 class="mb-0">123</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 12% this week</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Packages</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/shipments"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-success"><i class="fa-solid fa-truck-fast fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Active Shipments</h6>
+                        <h3 class="mb-0">45</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 8% this week</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Shipments</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/payments"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-warning"><i class="fa-solid fa-dollar-sign fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Revenue (Month)</h6>
+                        <h3 class="mb-0">$12,345</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 15% this month</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Payments</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer" @onclick="@(() => Navigation.NavigateTo("/users"))">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 text-info"><i class="fa-solid fa-users fa-2x"></i></div>
+                    <div>
+                        <h6 class="card-title text-muted mb-1">Total Users</h6>
+                        <h3 class="mb-0">1,234</h3>
+                        <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 5% this month</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <small class="text-primary"><i class="fa-solid fa-arrow-right"></i> View Users</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fa-solid fa-bolt me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-primary w-100" @onclick="@(() => Navigation.NavigateTo("/packages/receive"))">
+                            <i class="fa-solid fa-box me-2"></i>Receive Package
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-success w-100" @onclick="@(() => Navigation.NavigateTo("/addresses/create"))">
+                            <i class="fa-solid fa-location-dot me-2"></i>Add Address
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-info w-100" @onclick="@(() => Navigation.NavigateTo("/reports"))">
+                            <i class="fa-solid fa-chart-line me-2"></i>Generate Report
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-warning w-100" @onclick="@(() => Navigation.NavigateTo("/settings"))">
+                            <i class="fa-solid fa-gear me-2"></i>Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Area -->
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fa-solid fa-chart-column me-2"></i>Statistics Overview</h5>
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="btn btn-outline-primary active">Week</button>
+                    <button class="btn btn-outline-primary">Month</button>
+                    <button class="btn btn-outline-primary">Year</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- TODO: Replace with actual chart component (Chart.js, etc.) -->
+                <div style="height:300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center; border-radius: 8px; color: white;">
+                    <div class="text-center">
+                        <i class="fa-solid fa-chart-line fa-4x mb-3 opacity-75"></i>
+                        <h4>Chart Placeholder</h4>
+                        <p class="opacity-75">Integrate Chart.js or similar library</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fa-solid fa-clock-rotate-left me-2"></i>Recent Activity</h5>
+            </div>
+            <div class="card-body p-0">
+                <!-- TODO: Bind to actual activity feed -->
+                <div class="list-group list-group-flush">
+                    <a href="/packages/details/1" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-primary">
+                                <i class="fa-solid fa-box fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Package Received</strong>
+                                    <small class="text-muted">2m ago</small>
+                                </div>
+                                <small class="text-muted">PKG-123456 has been received</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/shipments/details/1" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-success">
+                                <i class="fa-solid fa-truck fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Shipment Departed</strong>
+                                    <small class="text-muted">15m ago</small>
+                                </div>
+                                <small class="text-muted">SHP-45 en route to Cairo</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/users/details/1" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-info">
+                                <i class="fa-solid fa-user fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>New User Registered</strong>
+                                    <small class="text-muted">1h ago</small>
+                                </div>
+                                <small class="text-muted">John Doe joined the platform</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/payments" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-warning">
+                                <i class="fa-solid fa-dollar-sign fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Payment Received</strong>
+                                    <small class="text-muted">2h ago</small>
+                                </div>
+                                <small class="text-muted">$250.00 from Order #789</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/addresses" class="list-group-item list-group-item-action">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3 text-secondary">
+                                <i class="fa-solid fa-location-dot fa-lg"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Address Updated</strong>
+                                    <small class="text-muted">3h ago</small>
+                                </div>
+                                <small class="text-muted">Shipping address verified</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-center">
+                <a href="#" class="text-primary text-decoration-none">View All Activity <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Module Cards -->
+<div class="row">
+    <div class="col-12 mb-3">
+        <h4><i class="fa-solid fa-grip me-2"></i>All Modules</h4>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/users"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-primary mb-3">
+                    <i class="fa-solid fa-users fa-3x"></i>
+                </div>
+                <h5>User Management</h5>
+                <p class="text-muted small">Manage users and permissions</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/addresses"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-success mb-3">
+                    <i class="fa-solid fa-location-dot fa-3x"></i>
+                </div>
+                <h5>Addresses</h5>
+                <p class="text-muted small">Manage shipping addresses</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/packages"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-info mb-3">
+                    <i class="fa-solid fa-boxes-stacked fa-3x"></i>
+                </div>
+                <h5>Package Management</h5>
+                <p class="text-muted small">Track and manage packages</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card shadow-sm h-100 cursor-pointer module-card" @onclick="@(() => Navigation.NavigateTo("/shipments"))">
+            <div class="card-body text-center">
+                <div class="module-icon text-warning mb-3">
+                    <i class="fa-solid fa-truck-fast fa-3x"></i>
+                </div>
+                <h5>Shipments</h5>
+                <p class="text-muted small">Track shipment status</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // TODO: Load actual dashboard data via MediatR query
+    // Example:
+    // private DashboardViewModel dashboardData;
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     var query = new GetDashboardStatsQuery();
+    //     dashboardData = await Mediator.Send(query);
+    // }
+} *@
+
+
+@page "/"
+@using Admin_Dash.Models.ViewModels
+@using Microsoft.AspNetCore.Components
+@inject NavigationManager Navigation
+
+<PageTitle>Dashboard — Postam Admin</PageTitle>
+
+@* ─────────────────────────────────────────────────────────────
+   PAGE HERO
+───────────────────────────────────────────────────────────── *@
+<div class="relative bg-[#2c3e50] rounded-xl px-7 py-5 mb-6 overflow-hidden">
+    @* Gold-to-red top accent line *@
+    <div class="absolute top-0 left-0 right-0 h-[3px]"
+         style="background: linear-gradient(90deg, #d4a843, #c0392b)">
+    </div>
+
+    <div class="relative flex items-center justify-between flex-wrap gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-lg bg-white/10 border border-white/15
+                        flex items-center justify-center flex-shrink-0">
+                <Icon Size="6" ColorClass="text-white">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                </Icon>
+            </div>
+            <div>
+                <h1 class="font-serif text-white text-2xl font-bold leading-tight">
+                    Dashboard
+                </h1>
+                <p class="text-white/50 text-[11px] font-light tracking-[0.13em] uppercase mt-1">
+                    Welcome back, Admin &middot; @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+                </p>
+            </div>
+        </div>
+
+        <button @onclick="RefreshAsync"
+                class="flex items-center gap-2 px-4 py-2 rounded text-[13px] font-medium
+                       bg-white/10 text-white/85 border border-white/20
+                       hover:bg-white/20 hover:border-white/40 transition-all">
+            <Icon Size="4">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </Icon>
+            Refresh
+        </button>
+    </div>
+</div>
+
+@* ─────────────────────────────────────────────────────────────
+   STAT CARDS
+───────────────────────────────────────────────────────────── *@
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    @foreach (var card in _statCards)
+    {
+        <a href="@card.Href"
+           class="group flex flex-col bg-white rounded-xl border border-gray-200 p-5 shadow-sm
+                      hover:-translate-y-0.5 hover:shadow-md transition-all no-underline
+                      border-t-[3px] @card.TopBorderColor">
+
+            @* Icon + number *@
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded flex items-center justify-center flex-shrink-0 @card.IconBg">
+                    <Icon Size="5" ColorClass="@card.IconColor">
+                        @((MarkupString)card.IconSvg)
+                    </Icon>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-gray-400 mb-0.5">
+                        @card.Label
+                    </p>
+                    <p class="font-serif text-[#2c3e50] text-3xl font-bold leading-none">
+                        @card.Value
+                    </p>
+                </div>
+            </div>
+
+            @* Trend *@
+            <div class="flex items-center gap-1 text-[12px] text-emerald-600 font-medium mb-3">
+                <Icon Size="3">
+                    <polyline points="18 15 12 9 6 15" />
+                </Icon>
+                @card.Trend
+            </div>
+
+            @* Footer link *@
+            <div class="mt-auto pt-3 border-t border-gray-100">
+                <span class="text-[12px] text-[#2c3e50] font-medium flex items-center gap-1
+                                 opacity-70 group-hover:opacity-100 transition-opacity">
+                    @card.LinkLabel
+                    <Icon Size="3">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </Icon>
+                </span>
+            </div>
+        </a>
+    }
+</div>
+
+@* ─────────────────────────────────────────────────────────────
+   QUICK ACTIONS
+───────────────────────────────────────────────────────────── *@
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm mb-6 overflow-hidden">
+    <div class="flex items-center gap-2 px-5 py-4 border-b border-gray-100 bg-gray-50">
+        <Icon Size="4" ColorClass="text-[#2c3e50]">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </Icon>
+        <h2 class="font-serif text-[#2c3e50] text-base font-bold">Quick Actions</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 p-5">
+        @foreach (var action in _quickActions)
+        {
+            <button @onclick='() => Navigation.NavigateTo(action.Href)'
+                    class="flex flex-col items-center gap-2 p-4 rounded-lg w-full text-center
+                               border-[1.5px] border-gray-200 bg-white text-gray-500 text-[13px] font-medium
+                               hover:-translate-y-0.5 transition-all @action.HoverClasses">
+                <div class="w-10 h-10 rounded flex items-center justify-center @action.IconBg">
+                    <Icon Size="5" ColorClass="@action.IconColor">
+                        @((MarkupString)action.IconSvg)
+                    </Icon>
+                </div>
+                @action.Label
+            </button>
+        }
+    </div>
+</div>
+
+@* ─────────────────────────────────────────────────────────────
+   CHART + ACTIVITY FEED
+───────────────────────────────────────────────────────────── *@
+<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 mb-6">
+    @* Chart card *@
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gray-50">
+            <div class="flex items-center gap-2">
+                <Icon Size="4" ColorClass="text-[#2c3e50]">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </Icon>
+                <h2 class="font-serif text-[#2c3e50] text-base font-bold">Statistics Overview</h2>
+            </div>
+            <div class="flex gap-1">
+                @foreach (var p in new[] { "Week", "Month", "Year" })
+                {
+                    <button @onclick='() => _activePeriod = p'
+                            class="px-3 py-1.5 rounded border-[1.5px] text-[12px] font-medium transition-all
+                                       @(_activePeriod == p
+                                                   ? "bg-[#2c3e50] text-white border-[#2c3e50]"
+                                                   : "bg-white text-gray-500 border-gray-200 hover:border-[#2c3e50] hover:text-[#2c3e50]")">
+                        @p
+                    </button>
+                }
+            </div>
+        </div>
+        <div class="p-5">
+            @* TODO: Replace with Chart.js or Blazor chart component *@
+            <div class="h-[280px] rounded-lg bg-[#eaf0f6] border border-dashed border-gray-300
+                        flex flex-col items-center justify-center text-gray-400">
+                <Icon Size="10" ColorClass="opacity-30">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </Icon>
+                <p class="text-[13px]">Integrate Chart.js or Blazor chart library here</p>
+            </div>
+        </div>
+    </div>
+
+    @* Activity feed *@
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+        <div class="flex items-center gap-2 px-5 py-4 border-b border-gray-100 bg-gray-50 flex-shrink-0">
+            <Icon Size="4" ColorClass="text-[#2c3e50]">
+                <polyline points="12 8 12 12 14 14" />
+                <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
+            </Icon>
+            <h2 class="font-serif text-[#2c3e50] text-base font-bold">Recent Activity</h2>
+        </div>
+
+        <ul class="flex-1 divide-y divide-gray-100 overflow-y-auto">
+            @foreach (var item in _activityFeed)
+            {
+                <li>
+                    <a href="@item.Href"
+                       class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50 transition-colors no-underline">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center
+                                        flex-shrink-0 mt-0.5 @item.IconBg">
+                            <Icon Size="4" ColorClass="@item.IconColor">
+                                @((MarkupString)item.IconSvg)
+                            </Icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[13px] font-medium text-gray-800 mb-0.5">@item.Title</p>
+                            <p class="text-[12px] text-gray-400 truncate">@item.Description</p>
+                        </div>
+                        <span class="text-[11px] text-gray-400 flex-shrink-0 mt-0.5">@item.TimeAgo</span>
+                    </a>
+                </li>
+            }
+        </ul>
+
+        <div class="px-5 py-3 border-t border-gray-100 bg-gray-50 text-center flex-shrink-0">
+            <a href="/activity"
+               class="text-[13px] text-[#2c3e50] font-medium no-underline
+                      inline-flex items-center gap-1 hover:underline">
+                View All Activity
+                <Icon Size="3">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </Icon>
+            </a>
+        </div>
+    </div>
+</div>
+
+@* ─────────────────────────────────────────────────────────────
+   ALL MODULES
+───────────────────────────────────────────────────────────── *@
+<div>
+    <div class="flex items-center gap-2 mb-4">
+        <Icon Size="4" ColorClass="text-[#2c3e50]">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+        </Icon>
+        <h2 class="font-serif text-[#2c3e50] text-lg font-bold">All Modules</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        @foreach (var mod in _modules)
+        {
+            <button @onclick='() => Navigation.NavigateTo(mod.Href)'
+                    class="group bg-white rounded-xl border border-gray-200 shadow-sm p-5
+                               flex flex-col items-center text-center w-full cursor-pointer
+                               hover:-translate-y-1 hover:shadow-md hover:border-[#2c3e50] transition-all">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-3 @mod.IconBg">
+                    <Icon Size="6" ColorClass="@mod.IconColor">
+                        @((MarkupString)mod.IconSvg)
+                    </Icon>
+                </div>
+                <p class="text-[14px] font-semibold text-[#2c3e50] mb-1">@mod.Title</p>
+                <p class="text-[12px] text-gray-400">@mod.Description</p>
+            </button>
+        }
+    </div>
+</div>
+
+@code {
+    // ── State ─────────────────────────────────────────────────
+    private DashboardStatsViewModel _stats = new();
+    private string _activePeriod = "Week";
+    private List<StatCardItem> _statCards = new();
+    private readonly List<ActivityItemViewModel> _activityFeed = BuildActivityFeed();
+    private readonly List<QuickActionItem> _quickActions = BuildQuickActions();
+    private readonly List<ModuleCardItem> _modules = BuildModules();
+
+    protected override async Task OnInitializedAsync() => await LoadDataAsync();
+
+    private async Task LoadDataAsync()
+    {
+        try
+        {
+            _stats = new DashboardStatsViewModel
+            {
+                TotalPackages = 123,
+                ActiveShipments = 45,
+                MonthlyRevenue = 12_345,
+                TotalUsers = 1_234
+            };
+            _statCards = BuildStatCards(_stats);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[Dashboard] Load error: {ex.Message}");
+        }
+    }
+
+    private async Task RefreshAsync()
+    {
+        await LoadDataAsync();
+        StateHasChanged();
+    }
+
+    private static List<StatCardItem> BuildStatCards(DashboardStatsViewModel s) => new()
+    {
+        new()
+        {
+            Href = "/packages",
+            TopBorderColor = "border-t-[#2c3e50]",
+            IconBg = "bg-[#eaf0f6]",
+            IconColor = "text-[#2c3e50]",
+            IconSvg = """<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>""",
+            Label = "Total Packages",
+            Value = s.TotalPackages.ToString("N0"),
+            Trend = "12% this week",
+            LinkLabel = "View Packages"
+        },
+        // ... other cards
+    };
+
+    private static List<QuickActionItem> BuildQuickActions() => new()
+    {
+        new()
+        {
+            Href = "/packages/receive",
+            IconBg = "bg-[#eaf0f6]",
+            IconColor = "text-[#2c3e50]",
+            IconSvg = """<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>""",
+            Label = "Receive Package",
+            HoverClasses = "hover:border-[#2c3e50] hover:bg-[#eaf0f6] hover:text-[#2c3e50]"
+        },
+        // ... other actions
+    };
+
+    private static List<ActivityItemViewModel> BuildActivityFeed() => new()
+    {
+        new() { Href = "/packages/details/1", IconBg = "bg-[#eaf0f6]", IconColor = "text-[#2c3e50]", IconSvg = """<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>""", Title = "Package Received", Description = "PKG-123456 has been received", TimeAgo = "2m ago" },
+        // ... other activities
+    };
+
+    private static List<ModuleCardItem> BuildModules() => new()
+    {
+        new() { Href = "/users", IconBg = "bg-[#eaf0f6]", IconColor = "text-[#2c3e50]", IconSvg = """<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>""", Title = "User Management", Description = "Manage users and permissions" },
+        // ... other modules
+    };
+
+    public class ModuleCardItem
+    {
+        public string Href { get; set; } = "#";                // Link for the module
+        public string IconBg { get; set; } = "";               // Tailwind background color class for the icon
+        public string IconColor { get; set; } = "";           // Tailwind text color class for the icon
+        public string IconSvg { get; set; } = "";              // SVG markup for the icon
+        public string Title { get; set; } = "";               // Title of the module (e.g., "User Management")
+        public string Description { get; set; } = "";         // Description of the module
+    }
+    public class DashboardStatsViewModel
+    {
+        public int TotalPackages { get; set; }       // Total number of packages
+        public int ActiveShipments { get; set; }     // Number of active shipments
+        public decimal MonthlyRevenue { get; set; }   // Monthly revenue
+        public int TotalUsers { get; set; }          // Total number of users
+    }
+    public class StatCardItem
+    {
+        public string Href { get; set; } = "#";                // Link for the card
+        public string TopBorderColor { get; set; } = "";       // Tailwind border color class
+        public string IconBg { get; set; } = "";               // Tailwind background color class for the icon
+        public string IconColor { get; set; } = "";           // Tailwind text color class for the icon
+        public string IconSvg { get; set; } = "";              // SVG markup for the icon
+        public string Label { get; set; } = "";               // Label for the card (e.g., "Total Packages")
+        public string Value { get; set; } = "";               // Display value (e.g., "123")
+        public string Trend { get; set; } = "";               // Trend text (e.g., "12% this week")
+        public string LinkLabel { get; set; } = "";           // Link label (e.g., "View Packages")
+    }
+
+    public class QuickActionItem
+    {
+        public string Href { get; set; } = "#";                // Link for the action
+        public string IconBg { get; set; } = "";               // Tailwind background color class for the icon
+        public string IconColor { get; set; } = "";            // Tailwind text color class for the icon
+        public string IconSvg { get; set; } = "";              // SVG markup for the icon
+        public string Label { get; set; } = "";                // Label for the action (e.g., "Receive Package")
+        public string HoverClasses { get; set; } = "";         // Tailwind hover classes
+    }
+
+    public class ActivityItemViewModel
+    {
+        public string Href { get; set; } = "#";                // Link for the activity item
+        public string IconBg { get; set; } = "";               // Tailwind background color class for the icon
+        public string IconColor { get; set; } = "";           // Tailwind text color class for the icon
+        public string IconSvg { get; set; } = "";              // SVG markup for the icon
+        public string Title { get; set; } = "";               // Title of the activity (e.g., "Package Received")
+        public string Description { get; set; } = "";         // Description of the activity
+        public string TimeAgo { get; set; } = "";             // Time ago text (e.g., "2m ago")
+    }
+
+}

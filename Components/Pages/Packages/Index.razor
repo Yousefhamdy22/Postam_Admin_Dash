@@ -1,0 +1,638 @@
+﻿@* Pages/Packages/Index.razor *@
+@page "/packages"
+@using Admin_Dash.Components.Shared
+@using Admin_Dash.Services.Abstraction
+@using Admin_Dash.Models.ViewModels
+@using Application.Features.Packages.Common.Dto
+@using Domian.Entities.Packages
+@using Microsoft.AspNetCore.Components.Web
+@inject IPackageService PackageService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Packages - Postam Admin</PageTitle>
+
+<div class="min-h-screen bg-[#f1f4f8]">
+
+   
+
+    @* ══ COMPACT DASHBOARD HEADER ══ *@
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-5 py-4 mb-5">
+
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+
+            <!-- Left -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800">Package Dashboard</h1>
+                    <p class="text-sm text-slate-500">Manage warehouse packages and shipment flow</p>
+                </div>
+            </div>
+
+            <!-- Right -->
+            <div class="flex flex-wrap items-center gap-3">
+
+                <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <i class="fa-solid fa-chart-simple text-slate-500"></i>
+                    <span class="text-sm text-slate-500">Total:</span>
+                    <span class="font-bold text-slate-800">@_totalCount</span>
+                </div>
+
+                <button @onclick="RefreshData"
+                        class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-rotate-right mr-2"></i>Refresh
+                </button>
+
+                <button @onclick="NavigateToReceive"
+                        class="px-4 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold hover:bg-slate-700 transition shadow-sm">
+                    <i class="fa-solid fa-plus mr-2"></i>Receive
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="px-6 lg:px-8 py-6 space-y-5">
+
+        @* <%-- ══ ALERTS ══ --%> *@
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+            <div class="flex items-center gap-3 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm shadow-sm">
+                <span>⚠️</span>
+                <span class="flex-1">@_errorMessage</span>
+                <button @onclick="() => _errorMessage = null" class="text-red-400 hover:text-red-600 text-xl font-bold leading-none">×</button>
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(_successMessage))
+        {
+            <div class="flex items-center gap-3 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm shadow-sm">
+                <span>✅</span>
+                <span class="flex-1">@_successMessage</span>
+                <button @onclick="() => _successMessage = null" class="text-green-400 hover:text-green-600 text-xl font-bold leading-none">×</button>
+            </div>
+        }
+
+
+        @* <%-- ══ STATS CARDS ══ --%> *@
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+            <!-- Total Packages -->
+            <div class="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg border border-slate-200 transition-all duration-300 flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.14em]">Total Packages</p>
+                    <p class="text-4xl font-extrabold text-slate-800 mt-1 leading-none">@_totalCount</p>
+                    <p class="text-xs text-slate-400 mt-1">All received packages</p>
+                </div>
+            </div>
+
+            <!-- Need Inspection -->
+            <div class="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg border border-orange-100 border-t-4 border-t-orange-400 transition-all duration-300 flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.14em]">Need Inspection</p>
+                    <p class="text-4xl font-extrabold text-slate-800 mt-1 leading-none">@GetStatusCount(PackageStatus.ArrivedWarehouse)</p>
+                    <p class="text-xs text-orange-500 font-semibold mt-1">
+                        @GetStatusCount(PackageStatus.ArrivedWarehouse) pending
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ready To Ship -->
+            <div class="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg border border-emerald-100 border-t-4 border-t-emerald-400 transition-all duration-300 flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.14em]">Ready to Ship</p>
+                    <p class="text-4xl font-extrabold text-slate-800 mt-1 leading-none">@GetStatusCount(PackageStatus.ReadyToShip)</p>
+                    <p class="text-xs text-emerald-500 mt-1">Prepared for dispatch</p>
+                </div>
+            </div>
+
+            <!-- In Transit -->
+            <div class="group bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg border border-blue-100 border-t-4 border-t-blue-400 transition-all duration-300 flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.14em]">In Transit</p>
+                    <p class="text-4xl font-extrabold text-slate-800 mt-1 leading-none">@GetStatusCount(PackageStatus.InTransit)</p>
+                    <p class="text-xs text-blue-500 mt-1">Currently moving</p>
+                </div>
+            </div>
+
+        </div>
+
+        @* <%-- ══ MAIN CARD ══ --%> *@
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+
+            @* <%-- Search + View Toggle --%> *@
+            <div class="flex items-center gap-3 px-5 pt-5 pb-0">
+                <div class="relative flex-1 max-w-2xl">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text"
+                           @bind="_searchQuery"
+                           @bind:event="oninput"
+                           @onkeyup="HandleSearchKeyUp"
+                           placeholder="Search by tracking number, cus…"
+                           class="w-full pl-9 pr-8 py-2.5 text-sm border border-gray-200 rounded-xl text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 focus:border-[#2c3e50] transition" />
+                    @if (!string.IsNullOrEmpty(_searchQuery))
+                    {
+                        <button @onclick="ClearSearch"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-lg leading-none">×</button>
+                    }
+                </div>
+
+                <div class="flex items-stretch rounded-xl border border-gray-200 overflow-hidden shrink-0 ml-auto">
+                    <button @onclick='() => SetViewMode("table")'
+                            class="@(_viewMode == "table" ? "bg-[#2c3e50] text-white" : "text-gray-500 bg-white hover:bg-gray-50") flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold transition-colors">
+                        ≡ Table
+                    </button>
+                    <button @onclick='() => SetViewMode("cards")'
+                            class="@(_viewMode == "cards" ? "bg-[#2c3e50] text-white" : "text-gray-500 bg-white hover:bg-gray-50") flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold transition-colors border-l border-gray-200">
+                        ⊞ Cards
+                    </button>
+                </div>
+            </div>
+
+            @* <%-- Sort + Filters --%> *@
+            <div class="flex items-center gap-3 px-5 pt-3 pb-4">
+                <select @onchange="HandleSortChange"
+                        class="text-sm border border-gray-200 rounded-xl px-3 py-2 text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 focus:border-[#2c3e50] bg-white transition">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="weight">By Weight</option>
+                    <option value="status">By Status</option>
+                </select>
+
+                <button @onclick="ToggleFilters"
+                        class="flex items-center gap-2 px-4 py-2 text-sm border @(_showAdvancedFilters ? "border-[#2c3e50] text-[#2c3e50] bg-[#2c3e50]/5" : "border-gray-200 text-gray-600 hover:bg-gray-50") rounded-xl font-semibold transition-colors">
+                    🎛 Filters
+                    @if (_showAdvancedFilters)
+                    {
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#2c3e50]"></span>
+                    }
+                </button>
+            </div>
+
+            @* <%-- Advanced Filters --%> *@
+            @if (_showAdvancedFilters)
+            {
+                <div class="mx-5 mb-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Date Range</label>
+                            <div class="flex items-center gap-1">
+                                <input type="date" @bind="_filterDateFrom"
+                                       class="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 bg-white" />
+                                <span class="text-gray-400 text-xs shrink-0">to</span>
+                                <input type="date" @bind="_filterDateTo"
+                                       class="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 bg-white" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Weight (kg)</label>
+                            <div class="flex items-center gap-1">
+                                <input type="number" placeholder="Min" step="0.1"
+                                       class="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 bg-white" />
+                                <span class="text-gray-400 text-xs shrink-0">to</span>
+                                <input type="number" placeholder="Max" step="0.1"
+                                       class="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 bg-white" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Carrier</label>
+                            <select class="w-full text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 bg-white">
+                                <option value="">All Carriers</option>
+                                <option>FedEx</option>
+                                <option>DHL</option>
+                                <option>Aramex</option>
+                                <option>UPS</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Special Flags</label>
+                            <div class="flex flex-wrap gap-3 text-sm text-gray-600 pt-0.5">
+                                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="accent-[#2c3e50]" /> Fragile</label>
+                                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="accent-[#2c3e50]" /> Storage Fee</label>
+                                <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="accent-[#2c3e50]" /> High Value</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-4 pt-3 border-t border-gray-200">
+                        <button @onclick="ClearFilters"
+                                class="px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-100 transition font-semibold text-gray-600">Clear All</button>
+                        <button @onclick="ApplyFilters"
+                                class="px-4 py-2 text-sm bg-[#2c3e50] text-white rounded-lg hover:bg-[#3d5166] transition font-bold">Apply Filters</button>
+                    </div>
+                </div>
+            }
+
+            @* <%-- Status Tabs --%> *@
+            <div class="flex items-end gap-0 px-5 border-b border-gray-100 overflow-x-auto scrollbar-none">
+
+                @RenderStatusTab(null,                           "⊙",  "All",        _totalCount,                                    false)
+                @RenderStatusTab(PackageStatus.PendingArrival,   "⏳", "Pending",    GetStatusCount(PackageStatus.PendingArrival),   false)
+                @RenderStatusTab(PackageStatus.ArrivedWarehouse, "📥", "Arrived",    GetStatusCount(PackageStatus.ArrivedWarehouse), true)
+                @RenderStatusTab(PackageStatus.Inspected,        "✅", "Inspected",  GetStatusCount(PackageStatus.Inspected),        false)
+                @RenderStatusTab(PackageStatus.ReadyToShip,      "📤", "Ready",      GetStatusCount(PackageStatus.ReadyToShip),      false)
+                @RenderStatusTab(PackageStatus.InTransit,        "🚚", "In Transit", GetStatusCount(PackageStatus.InTransit),        false)
+                @RenderStatusTab(PackageStatus.Delivered,        "🎯", "Delivered",  GetStatusCount(PackageStatus.Delivered),        false)
+
+            </div>
+
+            @* <%-- Bulk Actions --%> *@
+            @if (_selectedPackages.Any())
+            {
+                <div class="mx-5 mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#2c3e50]/5 border border-[#2c3e50]/15 rounded-xl px-4 py-3">
+                    <p class="text-sm font-semibold text-[#2c3e50]">
+                        ☑️ <strong>@_selectedPackages.Count</strong> package@(_selectedPackages.Count > 1 ? "s" : "") selected
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button @onclick="ClearSelection"
+                                class="px-3 py-1.5 text-xs font-bold rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 transition">× Clear</button>
+                        <button @onclick="BulkInspect"
+                                class="px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 transition">🔍 Inspect</button>
+                        <button @onclick="CreateShipmentFromSelected"
+                                class="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#2c3e50] hover:bg-[#3d5166] text-white transition">🚚 Shipment</button>
+                        <button @onclick="ConsolidateSelected"
+                                class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-700 transition">📦 Consolidate</button>
+                    </div>
+                </div>
+            }
+
+            @* <%-- Package Content --%> *@
+            <div class="p-5">
+                @if (_isLoading)
+                {
+                    <div class="flex flex-col items-center justify-center py-24 gap-4 text-gray-400">
+                        <div class="w-10 h-10 border-4 border-gray-200 border-t-[#2c3e50] rounded-full animate-spin"></div>
+                        <p class="text-sm font-medium">Loading packages…</p>
+                    </div>
+                }
+                else if (!_packages.Any())
+                {
+                    <div class="flex flex-col items-center justify-center py-24 text-center gap-3">
+                        <div class="text-6xl">📦</div>
+                        <h3 class="text-lg font-bold text-[#2c3e50]">No Packages Found</h3>
+                        <p class="text-sm text-gray-400 max-w-xs">
+                            @if (_selectedStatus.HasValue) { <text>No packages with status "@GetStatusDisplay(_selectedStatus.Value)"</text> }
+                            else if (!string.IsNullOrEmpty(_searchQuery)) { <text>No packages match "<strong>@_searchQuery</strong>"</text> }
+                            else { <text>Get started by receiving your first package</text> }
+                        </p>
+                        <button @onclick="NavigateToReceive"
+                                class="mt-2 flex items-center gap-2 px-5 py-2.5 bg-[#2c3e50] text-white rounded-xl text-sm font-bold hover:bg-[#3d5166] transition-colors">
+                            + Receive New Package
+                        </button>
+                    </div>
+                }
+                else if (_viewMode == "table")
+                {
+                    <div class="overflow-x-auto rounded-xl border border-gray-100">
+                        <table class="w-full text-sm min-w-[700px]">
+                            <thead>
+                                <tr class="bg-gray-50/80">
+                                    <th class="w-10 px-4 py-3 text-left">
+                                        <input type="checkbox" class="accent-[#2c3e50]" />
+                                    </th>
+                                    <th class="px-4 py-3 text-left text-[10px] font-bold text-gray-400 uppercase tracking-[0.12em]">Track Number</th>
+                                    <th class="px-4 py-3 text-left text-[10px] font-bold text-gray-400 uppercase tracking-[0.12em]">Customer</th>
+                                    <th class="px-4 py-3 text-left text-[10px] font-bold text-gray-400 uppercase tracking-[0.12em]">Sender</th>
+                                    <th class="px-4 py-3 text-left text-[10px] font-bold text-gray-400 uppercase tracking-[0.12em]">Status</th>
+                                    <th class="px-4 py-3 text-right text-[10px] font-bold text-gray-400 uppercase tracking-[0.12em]">Weight</th>
+                                    <th class="px-4 py-3 text-center text-[10px] font-bold text-gray-400 uppercase tracking-[0.12em]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-50">
+                                <PackageTable Packages="@_packages"
+                                             OnSelectionChanged="HandleSelectionChanged"
+                                             OnView="ViewPackageDetails"
+                                             OnInspect="NavigateToInspect"
+                                            
+                                             OnReceive="() => NavigateToReceive()"
+                                             OnEdit="EditPackage"
+                                             OnDelete="DeletePackageAsync" />
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        @foreach (var package in _packages)
+                        {
+                            <PackageCard Package="@package"
+                                        OnView="ViewPackageDetails"
+                                        OnInspect="NavigateToInspect"
+                                        OnReceive="() => NavigateToReceive(package)"
+                                        OnEdit="EditPackage"
+                                        OnDelete="DeletePackageAsync"
+                                        OnSelect="TogglePackageSelection" />
+                        }
+                    </div>
+                }
+            </div>
+
+            @* Enhanced pagination: show range, first/prev/pages/next/last with responsive layout *@
+            @if (_totalPages >= 1)
+            {
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 border-t border-gray-100">
+                    <p class="text-sm text-gray-400 whitespace-nowrap">
+                        Showing <strong class="text-[#2c3e50] font-bold">@((_currentPage - 1) * _pageSize + 1)</strong>
+                        to <strong class="text-[#2c3e50] font-bold">@Math.Min(_currentPage * _pageSize, _totalCount)</strong>
+                        of <strong class="text-[#2c3e50] font-bold">@_totalCount</strong> packages
+                    </p>
+
+                    <div class="flex items-center gap-2">
+                        <button class="px-3 py-1 rounded-md border text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40" disabled="@(!_hasPrevious || _isLoading)" @onclick="() => LoadPageAsync(1)">First</button>
+                        <button class="px-3 py-1 rounded-md border text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40" disabled="@(!_hasPrevious || _isLoading)" @onclick="() => LoadPageAsync(_currentPage - 1)">Prev</button>
+
+                        <div class="hidden sm:flex items-center gap-1">
+                            @foreach (var p in GetPageNumbers())
+                            {
+                                <button @onclick="() => LoadPageAsync(p)" class="@(p == _currentPage ? "px-3 py-1 rounded-md bg-[#2c3e50] text-white" : "px-3 py-1 rounded-md border text-sm text-gray-600 hover:bg-gray-50")">@p</button>
+                            }
+                        </div>
+
+                        <button class="px-3 py-1 rounded-md border text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40" disabled="@(!_hasNext || _isLoading)" @onclick="() => LoadPageAsync(_currentPage + 1)">Next</button>
+                        <button class="px-3 py-1 rounded-md border text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40" disabled="@(!_hasNext || _isLoading)" @onclick="() => LoadPageAsync(_totalPages)">Last</button>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-sm text-gray-400">
+                        <span>Show:</span>
+                        <select @onchange="HandlePageSizeChange" value="@_pageSize" class="border border-gray-200 rounded-lg px-2 py-1.5 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#2c3e50]/20 bg-white">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>per page</span>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@code {
+
+    // ── Status tab render helper ─────────────────────────────────────────────────
+    private RenderFragment RenderStatusTab(PackageStatus? status, string icon, string label, int count, bool urgent) =>
+        @<button @onclick="() => FilterByStatus(status)"
+                 class="@(_selectedStatus == status
+                            ? "border-b-2 border-[#2c3e50] text-[#2c3e50] font-bold"
+                            : "border-b-2 border-transparent text-gray-400 hover:text-gray-600 font-medium")
+                        flex items-center gap-1.5 px-3 py-3.5 text-sm whitespace-nowrap transition-colors">
+            <span>@icon</span>
+            <span>@label</span>
+            <span class="@(urgent
+                             ? "bg-orange-100 text-orange-500"
+                             : _selectedStatus == status
+                                 ? "bg-[#2c3e50] text-white"
+                                 : "bg-gray-100 text-gray-500")
+                           text-[11px] font-bold px-1.5 py-0.5 rounded-full leading-none min-w-[1.25rem] text-center">
+                @count
+            </span>
+        </button>;
+
+    // ── State ─────────────────────────────────────────────────────────────────
+    private List<PackageTableViewModel>   _packages         = new();
+    private List<PackageTableViewModel>   _selectedPackages = new();
+    private Dictionary<PackageStatus,int> _statusCounts     = new();
+    private PackageStatus?                _selectedStatus;
+
+    private int  _currentPage  = 1;
+    private int  _totalPages   = 1;
+    private int  _totalCount   = 0;
+    private int  _pageSize     = 20;
+    private bool _hasPrevious  = false;
+    private bool _hasNext      = false;
+
+    private bool      _isLoading           = false;
+    private string?   _errorMessage;
+    private string?   _successMessage;
+    private string    _searchQuery         = "";
+    private string    _viewMode            = "table";
+    private bool      _showAdvancedFilters = false;
+    private DateTime? _filterDateFrom;
+    private DateTime? _filterDateTo;
+
+    private System.Timers.Timer? _searchTimer;
+
+    // ── Lifecycle ────────────────────────────────────────────────────────────
+    protected override async Task OnInitializedAsync() => await LoadDataAsync();
+
+    // ── Data loading ─────────────────────────────────────────────────────────
+    private async Task LoadDataAsync()
+    {
+        await LoadStatusCountsAsync();
+        await LoadPackagesAsync();
+    }
+
+    private async Task LoadStatusCountsAsync()
+    {
+        try
+        {
+            var result = await PackageService.GetStatusCountsAsync();
+            if (result != null) { _statusCounts = result; _totalCount = _statusCounts.Values.Sum(); }
+        }
+        catch (Exception ex) { _errorMessage = "Failed to load statistics"; Console.WriteLine(ex.Message); }
+    }
+
+    private async Task LoadPackagesAsync(int page = 1, int pageSize = 10,
+        string sortBy = "ArrivalDate", string sortOrder = "desc")
+    {
+        _isLoading    = true;
+        _errorMessage = null;
+        try
+        {
+            var result = await PackageService.GetPacakges();
+            if (result != null)
+            {
+                if (result.IsSuccess && result.Value != null)
+                {
+                    _packages    = result.Value.Select(MapToViewModel).ToList();
+                    _currentPage = page;
+                    _totalPages  = 1;
+                    _totalCount  = _packages.Count;
+                    _hasPrevious = _currentPage > 1;
+                    _hasNext     = false;
+                }
+                else
+                {
+                    _errorMessage = result.Errors.Any()
+                        ? string.Join(", ", result.Errors.Select(e => e.Description))
+                        : "Failed to load packages";
+                    _packages = new();
+                }
+            }
+            else { _errorMessage = "No response from server"; _packages = new(); }
+        }
+        catch (Exception ex) { _errorMessage = $"Error loading packages: {ex.Message}"; _packages = new(); }
+        finally { _isLoading = false; }
+    }
+
+    // ── Interactions ─────────────────────────────────────────────────────────
+    private async Task FilterByStatus(PackageStatus? status)
+    {
+        if (_isLoading) return;
+        _selectedStatus = status; _currentPage = 1; _selectedPackages.Clear();
+        await LoadPackagesAsync();
+    }
+
+    private async Task LoadPageAsync(int page)
+    {
+        if (_isLoading || page < 1 || page > _totalPages) return;
+        _currentPage = page; await LoadPackagesAsync();
+    }
+
+    private void HandleSearchKeyUp(KeyboardEventArgs e)
+    {
+        _searchTimer?.Stop();
+        _searchTimer = new System.Timers.Timer(500);
+        _searchTimer.Elapsed += async (s, _) => await PerformSearch();
+        _searchTimer.AutoReset = false;
+        _searchTimer.Start();
+    }
+
+    private async Task PerformSearch()
+    {
+        await InvokeAsync(async () => { _currentPage = 1; await LoadPackagesAsync(); StateHasChanged(); });
+    }
+
+    private async Task ClearSearch() { _searchQuery = ""; await PerformSearch(); }
+
+    private void SetViewMode(string mode) => _viewMode = mode;
+    private void ToggleFilters()          => _showAdvancedFilters = !_showAdvancedFilters;
+
+    private void ClearFilters()
+    {
+        _filterDateFrom = null; _filterDateTo = null; _showAdvancedFilters = false;
+    }
+
+    private async Task ApplyFilters()
+    {
+        _currentPage = 1; await LoadPackagesAsync(); _showAdvancedFilters = false;
+    }
+
+    private async Task HandleSortChange(ChangeEventArgs e) => await LoadPackagesAsync();
+
+    private async Task HandlePageSizeChange(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var n))
+        { _pageSize = n; _currentPage = 1; await LoadPackagesAsync(); }
+    }
+
+    private async Task RefreshData()
+    {
+        await LoadDataAsync(); _successMessage = "Data refreshed successfully";
+    }
+
+    private void HandleSelectionChanged(List<PackageTableViewModel> sel) => _selectedPackages = sel;
+
+    private void TogglePackageSelection(PackageTableViewModel pkg)
+    {
+        pkg.IsSelected = !pkg.IsSelected;
+        if (pkg.IsSelected) { if (!_selectedPackages.Contains(pkg)) _selectedPackages.Add(pkg); }
+        else _selectedPackages.Remove(pkg);
+        StateHasChanged();
+    }
+
+    private void ClearSelection()
+    {
+        foreach (var p in _selectedPackages) p.IsSelected = false;
+        _selectedPackages.Clear();
+    }
+
+    private void ViewPackageDetails(PackageTableViewModel pkg) => Navigation.NavigateTo($"/packages/details/{pkg.Id}");
+    private void NavigateToInspect(PackageTableViewModel pkg)  => Navigation.NavigateTo($"/packages/inspect/{pkg.Id}");
+    private void EditPackage(PackageTableViewModel pkg)        => Navigation.NavigateTo($"/packages/edit/{pkg.Id}");
+
+    private void NavigateToReceive(PackageTableViewModel pkg)
+    {
+        var url = $"/packages/receive?packageId={pkg.Id}&tracking={Uri.EscapeDataString(pkg.TrackingNumber)}";
+        Navigation.NavigateTo(url);
+    }
+
+    private async Task DeletePackageAsync(PackageTableViewModel pkg)
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", $"Are you sure you want to delete package {pkg.TrackingNumber}?");
+        if (!confirmed) return;
+        try
+        {
+            var result = await PackageService.DeletePackageAsync(pkg.Id);
+            if (result) { _successMessage = $"Package {pkg.TrackingNumber} deleted successfully"; await LoadDataAsync(); }
+            else _errorMessage = "Failed to delete package";
+        }
+        catch (Exception ex) { _errorMessage = $"Error: {ex.Message}"; }
+    }
+
+    private async Task BulkInspect()
+    {
+        if (_selectedPackages.Any()) NavigateToInspect(_selectedPackages.First());
+    }
+
+    private void CreateShipmentFromSelected()
+    {
+        var ids = string.Join(",", _selectedPackages.Select(p => p.Id));
+        Navigation.NavigateTo($"/shipments/create?packages={ids}");
+    }
+
+    private void ConsolidateSelected()
+    {
+        var ids = string.Join(",", _selectedPackages.Select(p => p.Id));
+        Navigation.NavigateTo($"/consolidations/create?packages={ids}");
+    }
+
+    private void NavigateToReceive() => Navigation.NavigateTo("/packages/receive");
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+    private int GetStatusCount(PackageStatus status) =>
+        _statusCounts.TryGetValue(status, out var c) ? c : 0;
+
+    private List<int> GetPageNumbers()
+    {
+        var pages = new List<int>();
+        var start = Math.Max(1, _currentPage - 2);
+        var end   = Math.Min(_totalPages, _currentPage + 2);
+        for (var i = start; i <= end; i++) pages.Add(i);
+        return pages;
+    }
+
+    private PackageTableViewModel MapToViewModel(PackageDto dto) => new()
+    {
+        Id             = dto.Id,
+        TrackingNumber = dto.TrackingNumber,
+        CustomerName   = dto.UserName ?? "Unknown",
+        CustomerCode   = dto.CustomerCode ?? "N/A",
+        SenderName     = dto.SenderName,
+        Status         = Enum.Parse<PackageStatus>(dto.Status),
+        ActualWeightKg = dto.ActualWeightKg,
+        ArrivalDate    = dto.ArrivalDate,
+        IsSelected     = false
+    };
+
+    private static string GetStatusDisplay(PackageStatus status) => status switch
+    {
+        PackageStatus.PendingArrival   => "Pending Arrival",
+        PackageStatus.ArrivedWarehouse => "Arrived at Warehouse",
+        PackageStatus.Inspected        => "Inspected",
+        PackageStatus.ReadyToShip      => "Ready to Ship",
+        PackageStatus.InTransit        => "In Transit",
+        PackageStatus.Delivered        => "Delivered",
+        _                              => status.ToString()
+    };
+
+    public void Dispose() => _searchTimer?.Dispose();
+}
